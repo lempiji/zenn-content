@@ -1,0 +1,38 @@
+name: dlang-strange-in-dmd2114
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'articles/dlang-strange-in-dmd2114.md'
+      - 'scripts/test-dlang-strange-in-dmd2114.mjs'
+      - '.github/workflows/test-dlang-strange-in-dmd2114.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'articles/dlang-strange-in-dmd2114.md'
+      - 'scripts/test-dlang-strange-in-dmd2114.mjs'
+      - '.github/workflows/test-dlang-strange-in-dmd2114.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  direct-dmd:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+      - uses: dlang-community/setup-dlang@v1
+        with:
+          compiler: dmd-2.114.0
+      - name: Test the article with DMD
+        run: |
+          export DC="$(command -v dmd)"
+          test -x "$DC"
+          node scripts/test-dlang-strange-in-dmd2114.mjs articles/dlang-strange-in-dmd2114.md
