@@ -3,7 +3,7 @@ title: "世にも奇妙なD言語 2026 ― 未来への扉"
 emoji: "🎭"
 type: "tech"
 topics: ["dlang", "compiler"]
-published: false
+published: true
 ---
 
 [![dlang-strange-in-dmd2114](https://github.com/lempiji/zenn-content/actions/workflows/test-dlang-strange-in-dmd2114.yml/badge.svg)](https://github.com/lempiji/zenn-content/actions/workflows/test-dlang-strange-in-dmd2114.yml)
