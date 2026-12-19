@@ -1,0 +1,48 @@
+# Publication candidate only. Activate in zenn-content after the final article and examples are accepted.
+name: dustmite-memory
+'on':
+  push:
+    branches: [main]
+    paths:
+      - 'articles/dustmite-memory.md'
+      - 'examples/dustmite-memory/**'
+      - '.github/workflows/test-dustmite-memory.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'articles/dustmite-memory.md'
+      - 'examples/dustmite-memory/**'
+      - '.github/workflows/test-dustmite-memory.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source-sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.16.0'
+      - name: Check published article against the example files
+        run: node examples/dustmite-memory/ci/check-article.mjs articles/dustmite-memory.md
+  runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: dlang-community/setup-dlang@2979e3ea011f6a234cd3a47dcbeb60f451c9635f
+        with:
+          compiler: dmd-2.114.0
+      - name: Check example behavior and GC allocation contrast
+        run: |
+          python3 --version
+          dmd --version
+          python3 -B examples/dustmite-memory/ci/check-runtime.py
