@@ -6,6 +6,7 @@ topics: ["dlang", "dustmite", "gc"]
 published: true
 ---
 
+[![dustmite-memory](https://github.com/lempiji/zenn-content/actions/workflows/test-dustmite-memory.yml/badge.svg)](https://github.com/lempiji/zenn-content/actions/workflows/test-dustmite-memory.yml)
 
 プログラムが正しく動くようになったものの、思ったよりメモリを使っている、ということがあります。調べようにも、読むべきコードが多すぎてどこから手を付けたらよいか分からないこともあります。
 
