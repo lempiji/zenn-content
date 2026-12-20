@@ -3,7 +3,7 @@ title: "メモリ割当量を条件にしてDustMiteで原因を絞り込む"
 emoji: "🔍"
 type: "tech"
 topics: ["dlang", "dustmite", "gc"]
-published: false
+published: true
 ---
 
 
