@@ -644,7 +644,7 @@ python3 -B verify.py "$box/fixtures" > "$box/measurements.json" || exit 1
 T=$(python3 -B -c 'import json,sys; print(json.load(open(sys.argv[1]))["threshold"])' \
     "$box/measurements.json") || exit 1
 cp -R work "$box/reduction" || exit 1
-(cd "$box/reduction"; python3 -B "$project/oracle.py" "$box/fixtures/manifest.json" "$T") || exit 1
+(cd "$box/reduction" && python3 -B "$project/oracle.py" "$box/fixtures/manifest.json" "$T") || exit 1
 ```
 
 同じシェルで削減を実行します。長い探索を区切って試せるよう、ここでは約15分でいったん時間制限を設けます。作業パスにはシェルの引用符などを含めないようにしてください。
@@ -653,7 +653,7 @@ cp -R work "$box/reduction" || exit 1
 if [ -e "$box/reduction.reduced" ] || [ -L "$box/reduction.reduced" ]; then
     exit 1
 fi
-(cd "$box"; "$gnu_timeout" --verbose --kill-after=5s 895s "$dustmite" -j0 reduction \
+(cd "$box" && "$gnu_timeout" --verbose --kill-after=5s 895s "$dustmite" -j0 reduction \
     "python3 -B '$project/oracle.py' '$box/fixtures/manifest.json' '$T'")
 rc=$?
 printf 'dustmite_exit=%s\n' "$rc"
@@ -664,7 +664,7 @@ printf 'dustmite_exit=%s\n' "$rc"
 ```sh
 # 削減ジョブの停止と今回の出力であることを確認した後に実行
 [ -d "$box/reduction.reduced" ] || exit 1
-(cd "$box/reduction.reduced"; python3 -B "$project/oracle.py" "$box/fixtures/manifest.json" "$T") || exit 1
+(cd "$box/reduction.reduced" && python3 -B "$project/oracle.py" "$box/fixtures/manifest.json" "$T") || exit 1
 python3 -B verify.py "$box/fixtures" --candidate "$box/reduction.reduced" || exit 1
 ```
 
